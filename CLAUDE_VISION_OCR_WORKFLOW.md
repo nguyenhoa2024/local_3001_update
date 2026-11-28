@@ -346,3 +346,259 @@ Báo cáo phải ghi:
 6. Chỉ tiếp tục code sau khi người dùng xác nhận kế hoạch audit.
 
 **Không coi việc đọc tài liệu này là quyền triển khai production, xóa dữ liệu, thay đổi hai file được bảo vệ hoặc push thẳng vào branch production.**
+
+
+---
+
+# QUY TRÌNH BỔ SUNG — TỐI ƯU UI LOCAL:3011 VÀ ĐỒNG BỘ XXTOUCH
+
+> Phần này bổ sung cho nhiệm vụ Vision OCR. Nó **không thay thế** quy tắc ADD-ONLY ở đầu tài liệu. Chỉ được thêm file mới; tuyệt đối không sửa bất kỳ file server/UI hiện có nào.
+
+## 13. Mục tiêu UI và đồng bộ thiết bị
+
+Server hiện tại đang được build/chạy local trên port **3011**.
+
+Base URL dùng để audit/test local:
+- Trên cùng máy PC: `http://127.0.0.1:3011`.
+- Từ iPhone/XXTouch trong cùng LAN: dùng địa chỉ LAN thực tế của PC, ví dụ `http://<PC-LAN-IP>:3011`; không được đoán IP.
+- Không tự đổi port 3011, không tự mở port ra Internet, không thay đổi firewall/router.
+- Trước khi test, xác minh tiến trình nào đang listen port 3011 và route/UI hiện tại thực sự được phục vụ từ đâu.
+
+Mục tiêu:
+- Tối ưu trải nghiệm UI trên desktop/laptop và màn hình nhỏ.
+- Đồng bộ trạng thái thiết bị XXTouch với UI gần thời gian thực.
+- Hiển thị trạng thái kết nối, hoạt động, ảnh/log gần nhất, tiến trình Vision job và lỗi có cấu trúc.
+- Có khả năng reconnect sau mất mạng mà không tạo trạng thái sai hoặc gửi lệnh trùng.
+- Không làm ảnh hưởng UI, API hoặc tác vụ server đang chạy.
+
+## 14. UI audit — chỉ đọc, không sửa
+
+Trước tiên audit UI đang có:
+- Xác định framework UI, entry/static assets, routing và cơ chế nạp extension/plugin.
+- Xác định UI hiện đang truy cập qua port 3011 hay port khác; xác minh bằng source và runtime.
+- Kiểm tra các trang, menu, component, CSS, responsive breakpoints và API calls.
+- Đo kích thước bundle, số request, ảnh/tài nguyên lớn, render lặp, polling và event listener.
+- Kiểm tra lỗi console/network, loading state, empty state, error state.
+- Đánh giá layout trên desktop/laptop, tablet và mobile.
+- Xác định cơ chế realtime hiện có: WebSocket, Socket.IO, SSE hoặc polling.
+- Kiểm tra authentication, session, CSRF/CORS và phân quyền trước khi thiết kế giao diện điều khiển thiết bị.
+
+Tạo báo cáo mới `UI_XTOUCH_AUDIT.md`. Giai đoạn audit không sửa bất kỳ file nào.
+
+## 15. Quy tắc thiết kế UI theo ADD-ONLY
+
+Chỉ tạo UI extension mới trong thư mục mới, ví dụ:
+
+```text
+extensions/
+  xtouch-ui/
+    index.html
+    app.js
+    styles.css
+    components/
+    services/
+    README.md
+```
+
+Đây chỉ là cấu trúc tham khảo; phải theo kiến trúc thật sau khi audit.
+
+- Không chỉnh sửa HTML/CSS/JS hiện có.
+- Không thay theme, layout, menu hoặc component gốc.
+- Không sửa package.json, lockfile, build config hoặc static server config.
+- Không chạy formatter/codemod trên UI cũ.
+- Không ghi đè file có sẵn.
+- Ưu tiên CSS namespace riêng, tránh selector toàn cục và tránh đụng tên class/id.
+- Không nạp thư viện mới nếu cần thay package manifest/lockfile.
+- Chỉ tích hợp UI extension qua cơ chế plugin/extension/autoload đã có sẵn.
+- Nếu không có hook nạp extension sẵn, chỉ tạo bản UI extension độc lập để preview/test riêng; ghi trạng thái `ADDED_BUT_NOT_ACTIVATED`. Không sửa entry point hoặc file static routing để ép nạp.
+
+UI cần có các khu vực nếu extension hook cho phép:
+1. Device overview: tổng số thiết bị, online/offline, last seen.
+2. Device list: device_id, trạng thái, phiên bản client, thời điểm heartbeat.
+3. Device detail: thông tin kết nối và hoạt động gần nhất.
+4. Vision jobs: queued/processing/completed/failed, thời gian xử lý.
+5. Screenshot/log viewer: chỉ hiển thị dữ liệu được phép, có giới hạn dung lượng và không lưu ảnh vô hạn.
+6. Event timeline: sự kiện theo thời gian, có lọc theo thiết bị/job.
+7. Connection health: trạng thái kết nối realtime, thời điểm đồng bộ cuối.
+8. Error state: thông báo dễ hiểu, mã lỗi và thao tác khắc phục.
+
+Tiêu chuẩn UI:
+- Responsive, không tràn ngang ở độ rộng màn hình phổ biến.
+- Có loading, empty, offline, error và retry states.
+- Không render lại toàn bộ bảng khi chỉ một thiết bị đổi trạng thái.
+- Danh sách dài dùng pagination hoặc virtualization nếu phù hợp.
+- Debounce tìm kiếm/lọc; không tạo polling dày.
+- Giới hạn số screenshot/log hiển thị và giải phóng object URL/blob nếu có.
+- Tránh animation nặng, shadow/filter quá mức và cập nhật DOM liên tục.
+- Có keyboard focus, nhãn truy cập và độ tương phản đủ dùng.
+- Không đưa secret/token vào HTML, localStorage hoặc console log.
+
+## 16. Thiết kế giao thức đồng bộ XXTouch ↔ Server ↔ UI
+
+Trước khi code, xác định giao thức hiện có. Ưu tiên tái sử dụng giao thức/endpoint hiện hữu mà không sửa code cũ.
+
+Nếu có realtime channel:
+- Tái sử dụng WebSocket/Socket.IO/SSE hiện có và đúng cơ chế xác thực.
+- Không tạo kết nối riêng cho mỗi component UI.
+- Dùng một connection manager dùng chung trong extension.
+- Có heartbeat, reconnect với exponential backoff + jitter.
+- Có sequence number/event_id để phát hiện event trùng hoặc đến sai thứ tự.
+- Có snapshot/resync sau reconnect để khôi phục trạng thái.
+
+Nếu không có realtime channel:
+- Dùng polling có điều kiện từ extension/client mới, với interval hợp lý, backoff khi lỗi và không poll khi tab ẩn nếu không cần.
+- Không tự ý thêm route vào server cũ.
+- Nếu muốn có API/WebSocket mới mà không có plugin hook/autoload, dừng và báo cáo vì ADD-ONLY không cho phép sửa entry point/router hiện hữu.
+
+### Device identity và heartbeat
+
+Mỗi thiết bị dùng một `device_id` ổn định, không dùng số điện thoại, Apple ID hoặc dữ liệu cá nhân làm ID.
+
+Heartbeat đề xuất có:
+- `device_id`
+- `client_version`
+- `sequence`
+- `timestamp`
+- `status`
+- `capabilities` (nếu cần)
+
+Không gửi heartbeat quá dày. Xác định online/offline bằng ngưỡng dựa trên chu kỳ heartbeat thực tế và ghi rõ ngưỡng trong tài liệu.
+
+### Event envelope thống nhất
+
+Ví dụ schema minh họa:
+
+```json
+{
+  "event_id": "evt_example",
+  "event_type": "device.status",
+  "device_id": "device_001",
+  "sequence": 42,
+  "timestamp": "2026-11-28T13:00:00+07:00",
+  "schema_version": 1,
+  "payload": {
+    "status": "online"
+  }
+}
+```
+
+Event types có thể gồm:
+- `device.online`
+- `device.offline`
+- `device.heartbeat`
+- `device.status`
+- `vision.job.created`
+- `vision.job.updated`
+- `vision.job.completed`
+- `vision.job.failed`
+- `device.log`
+- `device.screenshot.available`
+
+Quy tắc:
+- Có schema_version để nâng cấp tương thích.
+- Xử lý event idempotent theo event_id/sequence.
+- Không tin timestamp client tuyệt đối; server ghi received_at riêng.
+- Không broadcast dữ liệu của thiết bị này sang phiên người dùng không có quyền.
+- Không broadcast API key, cookie, password, token hoặc dữ liệu nhạy cảm.
+- Payload log phải giới hạn độ dài và loại bỏ secret trước khi hiển thị/lưu.
+- Ảnh screenshot dùng file reference có quyền truy cập và TTL; không broadcast Base64 ảnh lớn qua realtime channel.
+
+## 17. Đồng bộ lệnh UI xuống XXTouch
+
+Nếu UI có thao tác gửi lệnh đến thiết bị, phải triển khai theo mô hình command/ack an toàn, chỉ khi server đã có extension hook phù hợp.
+
+Command tối thiểu:
+- `command_id` duy nhất.
+- `device_id` đích.
+- `command_type` allowlist.
+- `payload` đã validate theo schema.
+- `created_at`, `expires_at`.
+- `requested_by` lấy từ session đã xác thực.
+
+Client XXTouch phản hồi:
+- `command_id`
+- `status`: accepted/running/completed/failed/rejected/expired.
+- `sequence`
+- `result_code` và thông báo đã lọc secret.
+
+Bắt buộc:
+- Authentication và authorization theo từng device/nhóm thiết bị.
+- Allowlist command; không thực thi shell/Lua tùy ý từ UI.
+- Có xác nhận cho thao tác có tác động lớn.
+- Command có TTL, chống replay và idempotency.
+- Có ACK, timeout, retry có giới hạn; không gửi lặp lệnh không idempotent.
+- Mặc định chỉ hiển thị/giám sát; không tự ý bật remote-control nếu người dùng chưa yêu cầu.
+- Không coi việc UI hiển thị “sent” là lệnh đã chạy; chỉ hiển thị thành công sau ACK phù hợp.
+
+## 18. Local 3011 — kiểm thử UI và đồng bộ
+
+Claude phải xác minh local runtime:
+1. Xác nhận source path `C:\NODEJS\WEB-CONFIG`.
+2. Xác nhận server đang listen port 3011; nếu không chạy, không tự ý start/restart tiến trình không rõ nguồn gốc.
+3. Xác định base URL và endpoint thực tế từ source/runtime.
+4. Test từ PC bằng `127.0.0.1:3011`.
+5. Test từ thiết bị trong LAN bằng PC LAN IP chỉ sau khi xác minh IP và server bind address.
+6. Không tự mở firewall hoặc public port.
+7. Kiểm tra auth/CORS/origin; không dùng wildcard credentials.
+8. Test UI refresh, reconnect, tab sleep/resume và server restart trong môi trường test được cho phép.
+9. Kiểm tra không nhân đôi socket, listener, timer hoặc polling sau khi mount/unmount/reconnect.
+10. Test đồng thời nhiều thiết bị giả lập và event đến sai thứ tự/trùng lặp.
+
+Nếu không thể kết nối iPhone thật trong môi trường hiện tại, ghi rõ đã test mock/simulator và chưa xác nhận end-to-end trên thiết bị thật.
+
+## 19. Hiệu năng UI và đồng bộ
+
+Đo và tối ưu:
+- Initial page load và bundle size.
+- Số HTTP requests và payload size.
+- UI render/update latency.
+- Số WebSocket connections.
+- Event throughput và event queue depth.
+- Poll frequency và response size.
+- Memory usage theo thời gian khi danh sách thiết bị/sự kiện tăng.
+- Cleanup listener/timer/subscription khi component unmount.
+- Screenshot preview memory và object URL lifecycle.
+
+Không dùng một connection per device per widget. Trên dashboard, một connection manager nên phân phối event cho nhiều view. Nếu polling, dùng batch endpoint có sẵn hoặc polling theo cursor; không tạo nhiều vòng lặp độc lập cho từng widget.
+
+Bài test đề xuất:
+- 1, 10, 30, 100 thiết bị mô phỏng.
+- Heartbeat/event liên tục trong ít nhất 30 phút nếu môi trường cho phép.
+- Ngắt mạng và reconnect.
+- Duplicate/out-of-order events.
+- Mở/đóng UI nhiều lần để tìm listener/timer leak.
+- Danh sách sự kiện lớn và screenshot preview.
+- Ghi rõ số liệu thực tế, không tuyên bố đạt nếu chưa đo.
+
+## 20. Báo cáo UI và XTouch
+
+Tạo file mới, không ghi đè file đã tồn tại:
+- `UI_XTOUCH_AUDIT.md`
+- `UI_XTOUCH_DESIGN.md`
+- `UI_XTOUCH_IMPLEMENTATION.md`
+- `UI_XTOUCH_TEST_REPORT.md`
+- `UI_XTOUCH_API_REFERENCE.md`
+
+Báo cáo phải ghi:
+- UI framework và cách serve UI hiện tại.
+- Xác nhận port 3011 và base URL đã kiểm chứng.
+- Cơ chế extension/autoload có sẵn hay không.
+- Các file mới được thêm.
+- Không có file cũ bị sửa (kèm kết quả Git diff/status).
+- Cơ chế realtime/polling được dùng và lý do.
+- Device identity, heartbeat, event schema, ACK và reconnect.
+- Kết quả test desktop/mobile và XXTouch thật hay simulator.
+- Các phần chưa kích hoạt do thiếu hook hoặc quyền.
+
+## 21. Lệnh Claude Code cho nhiệm vụ UI
+
+1. Đọc toàn bộ tài liệu, đặc biệt quy tắc ADD-ONLY.
+2. Xác nhận source duy nhất `C:\NODEJS\WEB-CONFIG`.
+3. Xác minh server local port 3011 và UI hiện tại.
+4. Chỉ audit, không sửa file ở lượt đầu.
+5. Tạo báo cáo audit mới `UI_XTOUCH_AUDIT.md` nếu file chưa tồn tại; nếu đã tồn tại, không ghi đè và báo xung đột.
+6. Đề xuất UI extension và giao thức đồng bộ XXTouch.
+7. Chỉ tạo file mới sau khi người dùng duyệt kế hoạch.
+8. Nếu không có extension/autoload hook, dừng ở trạng thái `ADDED_BUT_NOT_ACTIVATED`; không sửa bất kỳ file cũ nào để kích hoạt.
+
+**Ưu tiên tuyệt đối: giữ nguyên toàn bộ file server/UI hiện tại. Tính năng UI và đồng bộ chỉ được thêm theo cơ chế mở rộng có sẵn; không có hook thì phải dừng và báo cáo, không tự sửa code cũ.**
