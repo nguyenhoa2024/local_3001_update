@@ -1,3 +1,22 @@
+> # QUY TẮC TUYỆT ĐỐI — CHỈ THÊM MỚI, KHÔNG SỬA CODE CŨ
+>
+> **Yêu cầu này có mức ưu tiên cao nhất và ghi đè mọi chỉ dẫn khác trong tài liệu nếu có xung đột.**
+>
+> 1. Claude chỉ được **tạo file/thư mục mới** để bổ sung tính năng. Không được chỉnh sửa, format, rename, move, delete, overwrite hoặc refactor bất kỳ file nào đã tồn tại trong server.
+> 2. Lệnh cấm áp dụng cho **tất cả** file hiện có, không chỉ `sever-config.js` và `sever-log.js`: entry point, router, middleware, controller, service, config, package.json, lockfile, test, script, tài liệu và mọi file khác.
+> 3. Không thay đổi dù chỉ một dòng code, import, route registration, config, package manifest, lockfile hay script có sẵn. Không chạy formatter hoặc codemod lên source cũ.
+> 4. Chỉ được thêm module mới, adapter mới, test mới và tài liệu mới. Không được sửa file cũ để đăng ký module.
+> 5. **Nếu server hiện tại không có cơ chế tự động phát hiện/nạp plugin hoặc extension hook sẵn có**, Claude phải dừng tại điểm tích hợp, báo rõ tính năng chưa thể được kích hoạt chỉ bằng file mới và đưa ra lựa chọn. Tuyệt đối không tự thêm một dòng require/import/route vào entry point hoặc sửa bất kỳ file cũ nào.
+> 6. Nếu cần dependency mới mà việc cài đặt sẽ sửa `package.json` hoặc lockfile hiện có, không được tự cài. Trước tiên kiểm tra có thể dùng dependency sẵn có hoặc thư viện built-in không; nếu không thể, dừng và xin phép riêng.
+> 7. Không được ghi đè file mới nếu file đó đã tồn tại từ trước khi bắt đầu. Kiểm tra tên/path trước khi tạo; nếu có xung đột thì dừng và báo.
+> 8. Trước khi làm, lập danh sách toàn bộ file hiện có và trạng thái Git. Sau khi làm, so sánh Git diff để chứng minh không có file cũ nào bị thay đổi. Chỉ chấp nhận các file mới được thêm (untracked/new files) trong phạm vi được phép.
+> 9. Nếu phát hiện bất kỳ file cũ nào bị thay đổi ngoài ý muốn, dừng ngay. Không tự reset, checkout, restore hoặc ghi đè để che giấu thay đổi; báo chính xác file và diff để người dùng quyết định.
+> 10. Không được tuyên bố tích hợp hoàn chỉnh nếu module mới chưa có cách nạp mà không sửa code cũ. Ghi rõ trạng thái: `ADDED_BUT_NOT_ACTIVATED` nếu mới tạo module nhưng chưa có hook tự động.
+>
+> **Định nghĩa “chỉ update thêm tính năng”: chỉ bổ sung file mới; không sửa bất kỳ code hoặc file hiện có nào của server. Bảo toàn tuyệt đối source hiện tại quan trọng hơn việc hoàn thành tích hợp.**
+>
+> ---
+>
 # Quy trình Claude Code — Vision OCR & tối ưu NodeJS Server
 
 > Tài liệu điều phối công việc. Claude Code phải đọc file này trước khi thực hiện cập nhật server.
