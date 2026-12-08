@@ -1,0 +1,39 @@
+# ── Dữ liệu runtime / bí mật: KHÔNG BAO GIỜ đưa lên Git ─────────────────
+# Dữ liệu tài khoản (hàng trăm GB, chứa cookie/token/mật khẩu)
+/accounts/
+# Ảnh tải về
+/images/
+/downloads/
+# Cấu hình runtime của server (proxy, device, ip-banner, …)
+/data/
+/runtime/
+/config.json
+/pinterest-config.json
+# Token Telegram
+/bot/
+chitieu_bot/token_chitieu.txt
+chitieu_bot/data.json
+chitieu_bot/*.csv
+# Script Lua upload qua admin (chứa API key) + token Lua
+/lua/
+# Trạng thái name-service (sinh lại tự động)
+name-service/used.txt
+name-service/name-state.json
+name-service/*.tmp
+
+# ── Build / môi trường ──────────────────────────────────────────────────
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+*.tmp
+*.bak
+*.pending
+cloudflared
+cloudflared.exe
+.claude/
+.vscode/
+.env
+.env.*

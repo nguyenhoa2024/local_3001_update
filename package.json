@@ -1,0 +1,13 @@
+{
+  "name": "server-config-manager",
+  "version": "2.0.0",
+  "description": "LAN server config manager — zero dependencies, cross-platform",
+  "main": "sever-config.js",
+  "scripts": {
+    "start": "node sever-config.js",
+    "dev": "node --watch sever-config.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

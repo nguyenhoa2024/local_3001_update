@@ -1,0 +1,8 @@
+# image_fetcher.py
+requests
+Pillow
+# chitieu_bot/bot.py
+python-telegram-bot>=20
+# pinterest_scraper.py (tuỳ chọn, cần Chrome/Chromium)
+selenium
+webdriver-manager

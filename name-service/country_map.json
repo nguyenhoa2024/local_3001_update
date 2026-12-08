@@ -1,0 +1,432 @@
+{
+  "Vietnam": {
+    "region": "asia",
+    "file": "vietnam",
+    "code": "VN"
+  },
+  "Japan": {
+    "region": "asia",
+    "file": "japan",
+    "code": "JP"
+  },
+  "South Korea": {
+    "region": "asia",
+    "file": "korea",
+    "code": "KR"
+  },
+  "Korea": {
+    "region": "asia",
+    "file": "korea",
+    "code": "KR"
+  },
+  "China": {
+    "region": "asia",
+    "file": "china",
+    "code": "CN"
+  },
+  "Thailand": {
+    "region": "asia",
+    "file": "thailand",
+    "code": "TH"
+  },
+  "India": {
+    "region": "asia",
+    "file": "india",
+    "code": "IN"
+  },
+  "Indonesia": {
+    "region": "asia",
+    "file": "indonesia",
+    "code": "ID"
+  },
+  "Philippines": {
+    "region": "asia",
+    "file": "philippines",
+    "code": "PH"
+  },
+  "Malaysia": {
+    "region": "asia",
+    "file": "malaysia",
+    "code": "MY"
+  },
+  "Myanmar": {
+    "region": "asia",
+    "file": "myanmar",
+    "code": "MM"
+  },
+  "Cambodia": {
+    "region": "asia",
+    "file": "cambodia",
+    "code": "KH"
+  },
+  "Laos": {
+    "region": "asia",
+    "file": "laos",
+    "code": "LA"
+  },
+  "Singapore": {
+    "region": "asia",
+    "file": "singapore",
+    "code": "SG"
+  },
+  "Taiwan": {
+    "region": "asia",
+    "file": "taiwan",
+    "code": "TW"
+  },
+  "Hong Kong": {
+    "region": "asia",
+    "file": "hongkong",
+    "code": "HK"
+  },
+  "Pakistan": {
+    "region": "asia",
+    "file": "pakistan",
+    "code": "PK"
+  },
+  "Bangladesh": {
+    "region": "asia",
+    "file": "bangladesh",
+    "code": "BD"
+  },
+  "Sri Lanka": {
+    "region": "asia",
+    "file": "srilanka",
+    "code": "LK"
+  },
+  "Nepal": {
+    "region": "asia",
+    "file": "nepal",
+    "code": "NP"
+  },
+  "United States": {
+    "region": "america",
+    "file": "united_states",
+    "code": "US"
+  },
+  "Canada": {
+    "region": "america",
+    "file": "canada",
+    "code": "CA"
+  },
+  "Mexico": {
+    "region": "america",
+    "file": "mexico",
+    "code": "MX"
+  },
+  "Brazil": {
+    "region": "south-america",
+    "file": "brazil",
+    "code": "BR"
+  },
+  "Argentina": {
+    "region": "south-america",
+    "file": "argentina",
+    "code": "AR"
+  },
+  "Colombia": {
+    "region": "south-america",
+    "file": "colombia",
+    "code": "CO"
+  },
+  "Chile": {
+    "region": "south-america",
+    "file": "chile",
+    "code": "CL"
+  },
+  "Peru": {
+    "region": "south-america",
+    "file": "peru",
+    "code": "PE"
+  },
+  "France": {
+    "region": "europe",
+    "file": "france",
+    "code": "FR"
+  },
+  "Germany": {
+    "region": "europe",
+    "file": "germany",
+    "code": "DE"
+  },
+  "United Kingdom": {
+    "region": "europe",
+    "file": "uk",
+    "code": "GB"
+  },
+  "Italy": {
+    "region": "europe",
+    "file": "italy",
+    "code": "IT"
+  },
+  "Spain": {
+    "region": "europe",
+    "file": "spain",
+    "code": "ES"
+  },
+  "Portugal": {
+    "region": "europe",
+    "file": "portugal",
+    "code": "PT"
+  },
+  "Netherlands": {
+    "region": "europe",
+    "file": "netherlands",
+    "code": "NL"
+  },
+  "Belgium": {
+    "region": "europe",
+    "file": "belgium",
+    "code": "BE"
+  },
+  "Sweden": {
+    "region": "europe",
+    "file": "sweden",
+    "code": "SE"
+  },
+  "Norway": {
+    "region": "europe",
+    "file": "norway",
+    "code": "NO"
+  },
+  "Denmark": {
+    "region": "europe",
+    "file": "denmark",
+    "code": "DK"
+  },
+  "Finland": {
+    "region": "europe",
+    "file": "finland",
+    "code": "FI"
+  },
+  "Poland": {
+    "region": "europe",
+    "file": "poland",
+    "code": "PL"
+  },
+  "Czech Republic": {
+    "region": "europe",
+    "file": "czech",
+    "code": "CZ"
+  },
+  "Austria": {
+    "region": "europe",
+    "file": "austria",
+    "code": "AT"
+  },
+  "Switzerland": {
+    "region": "europe",
+    "file": "switzerland",
+    "code": "CH"
+  },
+  "Ireland": {
+    "region": "europe",
+    "file": "ireland",
+    "code": "IE"
+  },
+  "Greece": {
+    "region": "europe",
+    "file": "greece",
+    "code": "GR"
+  },
+  "Romania": {
+    "region": "europe",
+    "file": "romania",
+    "code": "RO"
+  },
+  "Hungary": {
+    "region": "europe",
+    "file": "hungary",
+    "code": "HU"
+  },
+  "Ukraine": {
+    "region": "europe",
+    "file": "ukraine",
+    "code": "UA"
+  },
+  "Russia": {
+    "region": "europe",
+    "file": "russia",
+    "code": "RU"
+  },
+  "Turkey": {
+    "region": "middle-east",
+    "file": "turkey",
+    "code": "TR"
+  },
+  "Saudi Arabia": {
+    "region": "middle-east",
+    "file": "saudi_arabia",
+    "code": "SA"
+  },
+  "United Arab Emirates": {
+    "region": "middle-east",
+    "file": "uae",
+    "code": "AE"
+  },
+  "Iran": {
+    "region": "middle-east",
+    "file": "iran",
+    "code": "IR"
+  },
+  "Iraq": {
+    "region": "middle-east",
+    "file": "iraq",
+    "code": "IQ"
+  },
+  "Israel": {
+    "region": "middle-east",
+    "file": "israel",
+    "code": "IL"
+  },
+  "Jordan": {
+    "region": "middle-east",
+    "file": "jordan",
+    "code": "JO"
+  },
+  "Lebanon": {
+    "region": "middle-east",
+    "file": "lebanon",
+    "code": "LB"
+  },
+  "Kuwait": {
+    "region": "middle-east",
+    "file": "kuwait",
+    "code": "KW"
+  },
+  "Qatar": {
+    "region": "middle-east",
+    "file": "qatar",
+    "code": "QA"
+  },
+  "Oman": {
+    "region": "middle-east",
+    "file": "oman",
+    "code": "OM"
+  },
+  "Bahrain": {
+    "region": "middle-east",
+    "file": "bahrain",
+    "code": "BH"
+  },
+  "Yemen": {
+    "region": "middle-east",
+    "file": "yemen",
+    "code": "YE"
+  },
+  "Syria": {
+    "region": "middle-east",
+    "file": "syria",
+    "code": "SY"
+  },
+  "Nigeria": {
+    "region": "africa",
+    "file": "nigeria",
+    "code": "NG"
+  },
+  "Egypt": {
+    "region": "africa",
+    "file": "egypt",
+    "code": "EG"
+  },
+  "South Africa": {
+    "region": "africa",
+    "file": "south_africa",
+    "code": "ZA"
+  },
+  "Kenya": {
+    "region": "africa",
+    "file": "kenya",
+    "code": "KE"
+  },
+  "Ghana": {
+    "region": "africa",
+    "file": "ghana",
+    "code": "GH"
+  },
+  "Ethiopia": {
+    "region": "africa",
+    "file": "ethiopia",
+    "code": "ET"
+  },
+  "Tanzania": {
+    "region": "africa",
+    "file": "tanzania",
+    "code": "TZ"
+  },
+  "Morocco": {
+    "region": "africa",
+    "file": "morocco",
+    "code": "MA"
+  },
+  "Algeria": {
+    "region": "africa",
+    "file": "algeria",
+    "code": "DZ"
+  },
+  "Tunisia": {
+    "region": "africa",
+    "file": "tunisia",
+    "code": "TN"
+  },
+  "Australia": {
+    "region": "oceania",
+    "file": "australia",
+    "code": "AU"
+  },
+  "New Zealand": {
+    "region": "oceania",
+    "file": "new_zealand",
+    "code": "NZ"
+  },
+  "Georgia": {
+    "region": "asia",
+    "file": "georgia",
+    "code": "GE"
+  },
+  "Armenia": {
+    "region": "asia",
+    "file": "armenia",
+    "code": "AM"
+  },
+  "Uzbekistan": {
+    "region": "asia",
+    "file": "uzbekistan",
+    "code": "UZ"
+  },
+  "Moldova": {
+    "region": "europe",
+    "file": "moldova",
+    "code": "MD"
+  },
+  "Croatia": {
+    "region": "europe",
+    "file": "croatia",
+    "code": "HR"
+  },
+  "Serbia": {
+    "region": "europe",
+    "file": "serbia",
+    "code": "RS"
+  },
+  "Slovakia": {
+    "region": "europe",
+    "file": "slovakia",
+    "code": "SK"
+  },
+  "Latvia": {
+    "region": "europe",
+    "file": "latvia",
+    "code": "LV"
+  },
+  "North Macedonia": {
+    "region": "europe",
+    "file": "north_macedonia",
+    "code": "MK"
+  },
+  "Senegal": {
+    "region": "africa",
+    "file": "senegal",
+    "code": "SN"
+  }
+}
