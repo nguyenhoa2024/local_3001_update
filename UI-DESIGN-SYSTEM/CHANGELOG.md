@@ -165,3 +165,4 @@ URL mã hoá hỏng trả 500 kèm log `[handler] uncaught: URI malformed` (thi�
 
 - Ghi rõ ba cấu hình responsive bắt buộc: laptop 1366px, PC 1920px, phone 390px; tablet 1024px/768px là điểm chuyển tiếp phải rà soát.
 - Bổ sung logic sắp xếp theo thiết bị: thứ bậc nội dung, lưới PC, bố cục gọn laptop, một cột phone, cách xử lý KPI/form/filter/bảng/modal và ưu tiên không ẩn chức năng.
+- Bổ sung quy chuẩn audit font/cỡ chữ toàn bộ page, typography tokens, phân cấp font, tiếng Việt, fallback offline và ngưỡng chữ đọc được.
