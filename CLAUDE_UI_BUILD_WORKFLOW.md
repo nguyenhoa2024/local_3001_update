@@ -36,6 +36,18 @@ Kiểm tra các dialog, dropdown, bộ lọc, bảng, form nhập liệu, trạn
 
 Tuân thủ Design System hiện có: modern SaaS, màu qua token, typography dễ đọc tiếng Việt, component dùng chung, responsive, focus/accessibility đầy đủ. Không tự chọn màu thương hiệu mới; palette hiện tại vẫn là token có thể thay sau.
 
+## Yêu cầu riêng cho logo và nhận diện
+
+Logo hiện tại là một phần của sản phẩm, cần được rà soát và nâng cấp trong cùng đợt UI; không chỉ đổi kích thước hoặc thêm hiệu ứng.
+
+- Kiểm tra `logo.png`, tên sản phẩm hiện dùng (ví dụ `Pury Farm`), alt/title, favicon và mọi vị trí có brand text/icon. Chọn một tên hiển thị nhất quán theo nhận diện đã có; không tự đổi tên sản phẩm.
+- Thiết kế lại mark/wordmark gọn, dễ nhận ra, chuyên nghiệp và phù hợp công cụ quản trị server. Ưu tiên giữ lại motif hiện hữu nếu nó còn nhận diện được; tránh logo chung chung, chi tiết vụn, gradient/neon và chữ khó đọc ở kích thước nhỏ.
+- Tạo các biến thể cần thiết từ cùng một thiết kế: wordmark ngang cho sidebar mở, mark vuông cho sidebar thu gọn/mobile, favicon/app icon. Không dùng các logo khác nhau giữa các page.
+- Ưu tiên SVG sạch, sắc nét, nhẹ và hỗ trợ theme; nếu cần raster thì dùng nền trong suốt, đủ độ phân giải và lưu trong repo. Không phụ thuộc dịch vụ tải ảnh bên ngoài.
+- Chuẩn hóa một brand component/reference duy nhất cho sidebar/header và các vị trí dùng chung. Cập nhật `alt`, accessible name, `<title>` và favicon cùng lúc; không để sót logo cũ hoặc tên thương hiệu không khớp.
+- Rà soát logo trên sidebar sáng/tối, nền sáng/tối, sidebar thu gọn, mobile và kích thước favicon; kiểm tra khoảng trống an toàn, tỷ lệ, độ tương phản và không méo/cắt.
+- Nếu đổi tên thương hiệu hoặc motif làm mất nhận diện, dừng ở phương án đề xuất và nêu rõ lựa chọn cần chủ sản phẩm chốt; có thể tiếp tục chuẩn hóa kỹ thuật và các page độc lập trong lúc chờ.
+
 ## Giới hạn bắt buộc
 
 Chỉ sửa presentation/UI và tài liệu Design System cần thiết. Giữ nguyên:
@@ -54,11 +66,13 @@ Có thể đổi bố cục DOM khi cần, nhưng phải giữ nguyên contract 
 - Đọc toàn bộ danh sách route/page, cấu trúc `admin.html`, các script khởi tạo, event handler và điểm nối API của từng màn hình.
 - Lập ma trận page × component × trạng thái × breakpoint để không bỏ sót trang con.
 - Ghi lại vấn đề cụ thể: tràn ngang, cắt nội dung, chữ khó đọc, điều hướng rối, form/table không nhất quán, trạng thái thiếu, thao tác khó trên cảm ứng.
+- Kiểm kê logo/brand ở sidebar, header, page title, favicon, metadata và asset; ghi rõ tên sản phẩm hiện dùng và các vị trí không đồng nhất.
 - Xác nhận chỉ những UI được server phục vụ; JSON/API thuần không tự biến thành UI.
 
 ### 2. Chốt hệ thống giao diện chung
 
 - Dùng một bộ token cho màu, chữ, spacing, radius, border, kích thước điều khiển và focus.
+- Chốt một hệ nhận diện dùng chung: logo/wordmark, mark thu gọn, favicon, tên hiển thị, alt text và vị trí đặt; mọi page dùng chung asset/reference.
 - Chuẩn hóa sidebar, header, page heading, card, button, input, select, table, badge, modal, toast, empty/loading/error state.
 - Dùng icon cùng một hệ thống SVG hiện có; tránh emoji làm icon chính và tránh ký hiệu không nhất quán.
 - Bỏ gradient, glow, shadow, animation và card lồng nhau nếu không phục vụ trạng thái hoặc thao tác cụ thể.
@@ -90,10 +104,11 @@ Rà soát tối thiểu ở các khung nhìn 1440px, 1024px, 768px và 390px:
 ## Đầu ra bắt buộc
 
 1. Hoàn thiện toàn bộ UI trong phạm vi, không chỉ đề xuất hoặc mockup.
-2. Cập nhật `UI-DESIGN-SYSTEM/CHANGELOG.md` với page/component đã thay đổi.
-3. Báo cáo ma trận các page đã xử lý, các breakpoint đã xem, vấn đề còn lại và cách xác nhận API/backend không đổi.
-4. Tạo commit trên nhánh làm việc với thông điệp `ui: standardize all admin pages` (hoặc mô tả chính xác hơn nếu nhiều đợt).
-5. Không merge vào `main`, không deploy production nếu chưa được yêu cầu.
+2. Hoàn thiện logo/wordmark cùng các biến thể cần dùng; loại bỏ mọi logo cũ hoặc brand label lệch nhau trong UI.
+3. Cập nhật `UI-DESIGN-SYSTEM/CHANGELOG.md` với page/component/logo asset đã thay đổi.
+4. Báo cáo ma trận các page đã xử lý, các breakpoint đã xem, logo variants đã tạo, vấn đề còn lại và cách xác nhận API/backend không đổi.
+5. Tạo commit trên nhánh làm việc với thông điệp `ui: standardize all admin pages` (hoặc mô tả chính xác hơn nếu nhiều đợt).
+6. Không merge vào `main`, không deploy production nếu chưa được yêu cầu.
 
 ## Ghi chú runtime
 
