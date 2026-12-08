@@ -4,6 +4,19 @@
 
 Rà soát, sửa lỗi hiển thị và chuẩn hóa **toàn bộ giao diện đang có** trong `web-config` theo hướng dashboard SaaS chuyên nghiệp, rõ ràng, nhanh thao tác và dùng tốt trên desktop, tablet, điện thoại. Không dừng ở trang Tổng quan hoặc một màn hình riêng lẻ.
 
+## Visual reference bắt buộc
+
+Bốn ảnh concept trong `UI-DESIGN-SYSTEM/references/` là chuẩn hình ảnh để triển khai, không chỉ là gợi ý chung. Hãy đối chiếu từng page với ảnh tương ứng và bám sát shell, tỷ lệ, thứ bậc nội dung, khoảng cách, dạng card/bảng, cách đặt điều khiển và phong cách logo:
+
+- `ui-concept-01-overview-config.png`: Tổng quan, Cấu hình hệ thống, Bot Telegram, File Lua.
+- `ui-concept-02-accounts-media-check.png`: Quản lý Account, Thư mục Ảnh, Tải ảnh đa nguồn, Check UID.
+- `ui-concept-03-reg-tipa-control-name.png`: Setting REG, Load Link TIPA, Control Nuôi, Quản lý Name.
+- `ui-concept-04-log-api.png`: Server Log, API Reference.
+
+Mục tiêu là khớp hình ảnh gần nhất có thể trong giới hạn nội dung thật của sản phẩm. Giữ cùng sidebar navy, content sáng, accent xanh dương tiết chế, grid gọn, đường viền nhẹ, typography rõ và logo/wordmark nhất quán. Không tự đổi sang visual theme khác hoặc tạo mỗi page một phong cách riêng.
+
+Ảnh concept có dữ liệu minh họa và một số nhãn/chức năng mẫu do công cụ tạo ảnh đề xuất. Chỉ dùng chúng làm reference về bố cục/visual; không sao chép IP, số liệu, lịch sử, tính năng, menu hoặc API không tồn tại trong source. Nội dung và thao tác cuối cùng phải lấy từ UI/API thật hiện có.
+
 ## Phạm vi UI cần bao phủ
 
 WEB-CONFIG hiện phục vụ giao diện quản trị chính từ `admin.html` tại `/admin_nguyenhoa`; chưa thấy file HTML giao diện độc lập nào khác trong thư mục này. Phải kiểm tra đầy đủ từng trang và trạng thái con trong SPA:
