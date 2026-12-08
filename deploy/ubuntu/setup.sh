@@ -2,13 +2,17 @@
 # ============================================================================
 #  WEB-CONFIG (sever-config :3001) — cài đặt server mới trên Ubuntu 20.04/22.04/24.04
 #
-#  Cách 1 (máy trắng, 1 lệnh):
-#    curl -fsSL https://raw.githubusercontent.com/nguyenhoa2024/local_3001_update/main/deploy/ubuntu/setup.sh | sudo bash
+#  Cách 1 (máy trắng, 1 lệnh — repo private nên cần token GitHub):
+#    export GITHUB_TOKEN=github_pat_xxx
+#    curl -fsSL -H "Authorization: token $GITHUB_TOKEN" \
+#      https://raw.githubusercontent.com/nguyenhoa2024/local_3001_update/main/deploy/ubuntu/setup.sh \
+#      | sudo GITHUB_TOKEN="$GITHUB_TOKEN" bash
 #
 #  Cách 2 (đã clone repo):
 #    sudo bash deploy/ubuntu/setup.sh
 #
 #  Tuỳ chọn (đặt biến môi trường trước lệnh, sau "sudo"):
+#    GITHUB_TOKEN=github_pat_xxx    token đọc repo private (lưu vào ~/.git-credentials để update)
 #    APP_DIR=/opt/web-config        thư mục cài (mặc định /opt/web-config, hoặc thư mục repo nếu chạy cách 2)
 #    APP_USER=ubuntu                user chạy PM2 (mặc định: user gọi sudo)
 #    BRANCH=main                    nhánh Git
@@ -84,6 +88,16 @@ fi
 c_ok "PM2 $(pm2 -v 2>/dev/null | tail -1)"
 
 # ── 3. Lấy mã nguồn ─────────────────────────────────────────────────────────
+# Repo private → cần GITHUB_TOKEN (Personal Access Token, quyền Contents: Read).
+# Token lưu vào ~/.git-credentials (chmod 600) của APP_USER để update.sh git pull được.
+if [ -n "${GITHUB_TOKEN:-}" ]; then
+  cred="$APP_HOME/.git-credentials"
+  touch "$cred"; chown "$APP_USER": "$cred"; chmod 600 "$cred"
+  sed -i '\#@github.com#d' "$cred"
+  printf 'https://x-access-token:%s@github.com\n' "$GITHUB_TOKEN" >> "$cred"
+  as_user "git config --global credential.helper store"
+  c_ok "Đã lưu GitHub token cho $APP_USER"
+fi
 if [ -d "$APP_DIR/.git" ]; then
   c_info "Repo đã có → git pull"
   chown -R "$APP_USER": "$APP_DIR"

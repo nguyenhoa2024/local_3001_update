@@ -10,26 +10,34 @@ Server cấu hình LAN zero-dependency (Node.js ≥ 18): admin UI, quản lý ac
 | Bot chi tiêu | `chitieu_bot/bot.py` | Python, cần `token_chitieu.txt` |
 | Triển khai Ubuntu | `deploy/ubuntu/` | `setup.sh`, `update.sh`, `ecosystem.config.js` |
 
-> ⚠️ **Bảo mật:** admin **không có đăng nhập**, chỉ có đường dẫn che chắn, mà repo này lại public.
-> **Không bao giờ** mở cổng 3001 ra Internet. `setup.sh` bật `ufw` và chỉ cho mạng LAN (hoặc các IP trong `ALLOW_FROM`) vào cổng 3001.
+> ⚠️ **Bảo mật:** admin **không có đăng nhập**, chỉ có đường dẫn che chắn (đường dẫn này ghi sẵn trong code).
+> Giữ repo ở chế độ **private**, và **không bao giờ** mở cổng 3001 ra Internet. `setup.sh` bật `ufw` và chỉ cho mạng LAN (hoặc các IP trong `ALLOW_FROM`) vào cổng 3001.
 > Muốn truy cập từ xa thì dùng Cloudflare Tunnel kèm Cloudflare Access, hoặc VPN.
 
 ---
 
 ## 🚀 Cài server mới trên Ubuntu (20.04 / 22.04 / 24.04)
 
-SSH vào máy rồi chạy **một lệnh**:
+Repo đang để **private** nên cần một GitHub token:
+GitHub → Settings → Developer settings → **Fine-grained tokens** → chỉ chọn repo `local_3001_update`, quyền **Contents: Read-only**.
+
+SSH vào máy rồi chạy:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nguyenhoa2024/local_3001_update/main/deploy/ubuntu/setup.sh | sudo bash
+export GITHUB_TOKEN=github_pat_xxxxxxxx
+curl -fsSL -H "Authorization: token $GITHUB_TOKEN" \
+  https://raw.githubusercontent.com/nguyenhoa2024/local_3001_update/main/deploy/ubuntu/setup.sh \
+  | sudo GITHUB_TOKEN="$GITHUB_TOKEN" bash
 ```
 
-Hoặc clone repo trước:
+Token được lưu vào `~/.git-credentials` (chmod 600) của user chạy, để `update.sh` dùng `git pull` được về sau.
+
+Hoặc clone repo trước (git sẽ hỏi username + token):
 
 ```bash
 sudo apt-get update && sudo apt-get install -y git
 git clone https://github.com/nguyenhoa2024/local_3001_update.git ~/web-config
-cd ~/web-config && sudo bash deploy/ubuntu/setup.sh
+cd ~/web-config && sudo GITHUB_TOKEN=github_pat_xxx bash deploy/ubuntu/setup.sh
 ```
 
 Script sẽ tự làm:
@@ -46,12 +54,14 @@ Script sẽ tự làm:
 Đặt biến môi trường **sau** `sudo`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nguyenhoa2024/local_3001_update/main/deploy/ubuntu/setup.sh \
-  | sudo APP_DIR=/opt/web-config ALLOW_FROM="113.161.1.2 192.168.1.0/24" INSTALL_CLOUDFLARED=1 bash
+curl -fsSL -H "Authorization: token $GITHUB_TOKEN" \
+  https://raw.githubusercontent.com/nguyenhoa2024/local_3001_update/main/deploy/ubuntu/setup.sh \
+  | sudo GITHUB_TOKEN="$GITHUB_TOKEN" ALLOW_FROM="113.161.1.2 192.168.1.0/24" INSTALL_CLOUDFLARED=1 bash
 ```
 
 | Biến | Mặc định | Ý nghĩa |
 |---|---|---|
+| `GITHUB_TOKEN` | — | Token đọc repo private |
 | `APP_DIR` | `/opt/web-config` | Thư mục cài |
 | `APP_USER` | user gọi `sudo` | User chạy PM2 |
 | `BRANCH` | `main` | Nhánh Git |
