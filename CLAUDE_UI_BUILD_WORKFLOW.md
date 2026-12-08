@@ -1,0 +1,100 @@
+# Quy trình Claude: hoàn thiện toàn bộ UI WEB-CONFIG
+
+## Mục tiêu
+
+Rà soát, sửa lỗi hiển thị và chuẩn hóa **toàn bộ giao diện đang có** trong `web-config` theo hướng dashboard SaaS chuyên nghiệp, rõ ràng, nhanh thao tác và dùng tốt trên desktop, tablet, điện thoại. Không dừng ở trang Tổng quan hoặc một màn hình riêng lẻ.
+
+## Phạm vi UI cần bao phủ
+
+WEB-CONFIG hiện phục vụ giao diện quản trị chính từ `admin.html` tại `/admin_nguyenhoa`; chưa thấy file HTML giao diện độc lập nào khác trong thư mục này. Phải kiểm tra đầy đủ từng trang và trạng thái con trong SPA:
+
+1. Tổng quan (`overview`)
+2. Cấu hình hệ thống (`main`): trạng thái, khoá bật/tắt, khoá dữ liệu, nội dung bài đăng, proxy
+3. Bot Telegram (`bot`)
+4. File Lua (`lua`)
+5. Quản lý Account (`acc`): danh sách thư mục, bảng account, thêm/sửa hàng loạt, thùng rác, backup
+6. Thư mục Ảnh (`img`)
+7. Tải ảnh nhiều nguồn (`pinterest`)
+8. Check UID (`check`)
+9. Setting REG (`reg`)
+10. Load Link TIPA (`tipa`)
+11. Control Nuôi (`control`)
+12. Quản lý Name (`name`)
+13. Server Log (`log`)
+14. API Reference (`api`)
+
+Kiểm tra các dialog, dropdown, bộ lọc, bảng, form nhập liệu, trạng thái tải/rỗng/lỗi, route trực tiếp và các trạng thái được mở từ từng trang. Nếu tìm thấy UI được phục vụ động hoặc nhúng từ nơi khác, ghi rõ nguồn và đưa vào phạm vi thay vì bỏ qua.
+
+## Tài liệu bắt buộc đọc trước khi sửa
+
+- `UI-DESIGN-SYSTEM/MASTER_PROMPT.md`
+- `UI-DESIGN-SYSTEM/DESIGN-TOKENS.md`
+- `UI-DESIGN-SYSTEM/COMPONENTS.md`
+- `UI-DESIGN-SYSTEM/ANIMATIONS.md`
+- `UI-DESIGN-SYSTEM/CHANGELOG.md`
+- `README.md` và các tài liệu audit UI liên quan
+
+Tuân thủ Design System hiện có: modern SaaS, màu qua token, typography dễ đọc tiếng Việt, component dùng chung, responsive, focus/accessibility đầy đủ. Không tự chọn màu thương hiệu mới; palette hiện tại vẫn là token có thể thay sau.
+
+## Giới hạn bắt buộc
+
+Chỉ sửa presentation/UI và tài liệu Design System cần thiết. Giữ nguyên:
+
+- Backend, routes, endpoint, HTTP method, payload và response API.
+- Auth, CSP, CORS, firewall, bảo mật, giới hạn truy cập và xử lý dữ liệu.
+- Cấu trúc dữ liệu, thuật toán, lưu trữ, state nghiệp vụ và cách vận hành server.
+- ID/selector, tên field, event handler, tham số route và hành vi đang được JavaScript hoặc API sử dụng.
+
+Có thể đổi bố cục DOM khi cần, nhưng phải giữ nguyên contract UI–API và các ID/handler mà script hiện tại tham chiếu. Không thêm dependency/build framework chỉ để trang trí. Không tạo số liệu, lịch sử hoạt động hoặc trạng thái dịch vụ giả. Không thực hiện thao tác API có thể xóa/sửa dữ liệu thật trong lúc kiểm tra.
+
+## Các bước thực hiện
+
+### 1. Khảo sát và lập bản đồ
+
+- Đọc toàn bộ danh sách route/page, cấu trúc `admin.html`, các script khởi tạo, event handler và điểm nối API của từng màn hình.
+- Lập ma trận page × component × trạng thái × breakpoint để không bỏ sót trang con.
+- Ghi lại vấn đề cụ thể: tràn ngang, cắt nội dung, chữ khó đọc, điều hướng rối, form/table không nhất quán, trạng thái thiếu, thao tác khó trên cảm ứng.
+- Xác nhận chỉ những UI được server phục vụ; JSON/API thuần không tự biến thành UI.
+
+### 2. Chốt hệ thống giao diện chung
+
+- Dùng một bộ token cho màu, chữ, spacing, radius, border, kích thước điều khiển và focus.
+- Chuẩn hóa sidebar, header, page heading, card, button, input, select, table, badge, modal, toast, empty/loading/error state.
+- Dùng icon cùng một hệ thống SVG hiện có; tránh emoji làm icon chính và tránh ký hiệu không nhất quán.
+- Bỏ gradient, glow, shadow, animation và card lồng nhau nếu không phục vụ trạng thái hoặc thao tác cụ thể.
+- Dùng màu trạng thái kèm nhãn/chấm/biểu tượng; không biểu đạt chỉ bằng màu.
+
+### 3. Sửa toàn bộ page theo thứ tự
+
+Làm shell (sidebar, header, page title) trước, sau đó Tổng quan, Cấu hình, Account, Server Log, Bot, Lua, Ảnh/Pinterest, REG/TIPA/Control, Name/Check UID, API Reference. Sau mỗi page, cập nhật ma trận để chứng minh đã xử lý cả nội dung chính lẫn trạng thái con.
+
+Ưu tiên thao tác quản trị thực tế: phân cấp thông tin rõ, hành động chính dễ tìm, nút nguy hiểm tách biệt, bảng có toolbar/filter dễ hiểu, key/IP/token trình bày monospace, nội dung dài có vùng cuộn hợp lý. Không thu nhỏ chữ để nhét thêm thông tin.
+
+### 4. Responsive và accessibility
+
+Rà soát tối thiểu ở các khung nhìn 1440px, 1024px, 768px và 390px:
+
+- Không tràn ngang ngoài vùng bảng có chủ đích; không cắt nút, tiêu đề, badge, form hoặc menu.
+- Sidebar có cách mở/đóng rõ trên điện thoại; bảng rộng được cuộn trong vùng riêng.
+- Nút cảm ứng đủ lớn, form có label, icon-only button có accessible name, trạng thái focus nhìn thấy được.
+- Nội dung tiếng Việt đầy đủ dấu; hỗ trợ keyboard và `prefers-reduced-motion`.
+
+### 5. Kiểm tra trước khi kết thúc
+
+- Mở mọi page ở desktop/tablet/mobile; kiểm tra ảnh chụp hoặc preview và sửa các lỗi nhìn thấy được.
+- Kiểm tra Console và luồng UI không phá request hiện có. Chỉ dùng endpoint đọc hoặc dữ liệu giả lập an toàn; không gọi thao tác tạo/xóa/sửa dữ liệu production để thử giao diện.
+- Kiểm tra route gốc, route con trực tiếp/F5, dark/light mode nếu có, modal, filter, table scroll, loading/empty/error state.
+- Đối chiếu diff để chắc chắn thay đổi chỉ nằm trong UI/tài liệu; ghi rõ nếu không thể kiểm tra một trạng thái vì thiếu dữ liệu hoặc quyền.
+- Không chạy migration, không cài dependency, không restart PM2 hoặc deploy production nếu chưa được yêu cầu riêng.
+
+## Đầu ra bắt buộc
+
+1. Hoàn thiện toàn bộ UI trong phạm vi, không chỉ đề xuất hoặc mockup.
+2. Cập nhật `UI-DESIGN-SYSTEM/CHANGELOG.md` với page/component đã thay đổi.
+3. Báo cáo ma trận các page đã xử lý, các breakpoint đã xem, vấn đề còn lại và cách xác nhận API/backend không đổi.
+4. Tạo commit trên nhánh làm việc với thông điệp `ui: standardize all admin pages` (hoặc mô tả chính xác hơn nếu nhiều đợt).
+5. Không merge vào `main`, không deploy production nếu chưa được yêu cầu.
+
+## Ghi chú runtime
+
+`sever-config.js` đọc `admin.html` vào bộ nhớ khi khởi động và tạo response cache. Sau khi thay UI, môi trường dev cần reload tiến trình để xem đúng file mới. Việc restart PM2 trên server production là bước deploy riêng, chỉ thực hiện khi được yêu cầu.
