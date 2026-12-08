@@ -156,3 +156,9 @@ URL mã hoá hỏng trả 500 kèm log `[handler] uncaught: URI malformed` (thi�
 - **Kho cũ:** lập chỉ mục 10.384 ảnh, tách 3.633 ảnh gần-trùng sang `images/pinterest_photos/_dupes/` (không xoá).
 - **UI (`#ds-layer` §Pinterest):** chip thống kê theo nguồn, card "Nguồn ảnh & chống trùng" (chọn nguồn, nhập key, ngưỡng tự tải, công tắc phát lại), cột Nguồn trong bảng job. "Xoá tất cả" giữ lịch sử chống trùng.
 - **Bổ sung cùng ngày — thêm trang + vượt giới hạn trang:** thêm nguồn Flickr (feed công khai theo tag, không key, làm mới mỗi 15 phút), Europeana (key miễn phí, chỉ ảnh `reusability=open`), Picsum (~1.000 ảnh chung, không theo từ khoá, mặc định tắt). Openverse chia 10 làn (khung ảnh × cỡ ảnh) → "vietnamese girl" 240 → ~810 ảnh. Từ khoá có dấu tự mở rộng: bỏ dấu + dịch tiếng Anh (bảng `VN_EN`). stdout Python ép UTF-8.
+
+
+## 2026-12-08 — Quy trình Claude: nâng cấp toàn bộ UI và logo
+
+- Bổ sung phạm vi bắt buộc làm mới logo/wordmark, mark thu gọn và favicon; đồng bộ brand label, alt/title, theme và breakpoint trên mọi page.
+- Quy trình xác định giữ tên thương hiệu hiện có; không tự đổi tên sản phẩm.
