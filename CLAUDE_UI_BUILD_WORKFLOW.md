@@ -86,7 +86,14 @@ Làm shell (sidebar, header, page title) trước, sau đó Tổng quan, Cấu h
 
 ### 4. Responsive và accessibility
 
-Rà soát tối thiểu ở các khung nhìn 1440px, 1024px, 768px và 390px:
+Phải hoàn thiện và kiểm tra một giao diện responsive thống nhất trên đủ ba thiết bị mục tiêu; không tạo ba phiên bản UI tách rời:
+
+- **Laptop:** 1366×768 (bổ sung 1440×900 nếu có thể).
+- **PC / màn hình lớn:** 1920×1080 (kiểm tra thêm 1440px để tránh vùng nội dung quá rộng).
+- **Phone:** 390×844; kiểm tra thêm 360px cho điện thoại màn nhỏ.
+- **Điểm chuyển tiếp tablet:** 1024×768 và 768×1024 để bắt lỗi khi đổi từ desktop sang mobile.
+
+Ở mỗi khung nhìn, kiểm tra ít nhất trang Tổng quan, sidebar/header, một trang bảng dữ liệu, một form cấu hình và modal. Sau đó lướt toàn bộ page để phát hiện tràn/cắt nội dung riêng từng trang:
 
 - Không tràn ngang ngoài vùng bảng có chủ đích; không cắt nút, tiêu đề, badge, form hoặc menu.
 - Sidebar có cách mở/đóng rõ trên điện thoại; bảng rộng được cuộn trong vùng riêng.
