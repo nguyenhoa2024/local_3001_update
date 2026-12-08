@@ -97,6 +97,15 @@ Làm shell (sidebar, header, page title) trước, sau đó Tổng quan, Cấu h
 
 Ưu tiên thao tác quản trị thực tế: phân cấp thông tin rõ, hành động chính dễ tìm, nút nguy hiểm tách biệt, bảng có toolbar/filter dễ hiểu, key/IP/token trình bày monospace, nội dung dài có vùng cuộn hợp lý. Không thu nhỏ chữ để nhét thêm thông tin.
 
+#### Quy tắc riêng cho trang API Reference
+
+- Giữ luồng dễ hiểu: tìm kiếm/lọc → chọn endpoint (method + path + mô tả) → xem request → chủ động gửi → xem response/status. Tìm kiếm và lọc không được lẫn với nút gửi request.
+- **PC:** giữ danh mục endpoint/filter ở rail gọn bên trái; vùng chi tiết bên phải. Khi đủ chỗ, Request và Response nằm cạnh nhau; path/method và status luôn nhìn thấy.
+- **Laptop:** thu gọn rail/filter để ưu tiên catalog và chi tiết đang chọn; Request/Response được xếp cạnh nhau chỉ khi còn đủ độ rộng, nếu không thì xếp dọc.
+- **Phone:** tìm kiếm/filter ở đầu trang, catalog thành danh sách một cột; khi chọn endpoint, hiển thị chi tiết theo thứ tự Request rồi Response. Code/JSON chỉ cuộn trong vùng riêng; nút Send và trạng thái response luôn dễ tìm.
+- Không tự gửi request khi tải trang hoặc đổi endpoint. Khi rà UI, chỉ dùng API đọc an toàn hoặc dữ liệu giả lập; không gửi request có thể tạo/xóa/sửa dữ liệu production.
+- Chỉ đổi cách trình bày. Giữ nguyên `API_DEFS`, method, path, headers, payload, cách gọi và response parsing; không sửa API/server để khớp UI.
+
 ### 4. Responsive và accessibility
 
 Phải hoàn thiện và kiểm tra một giao diện responsive thống nhất trên đủ ba thiết bị mục tiêu; không tạo ba phiên bản UI tách rời:
