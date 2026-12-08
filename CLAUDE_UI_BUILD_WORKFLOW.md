@@ -95,6 +95,17 @@ Phải hoàn thiện và kiểm tra một giao diện responsive thống nhất 
 
 Ở mỗi khung nhìn, kiểm tra ít nhất trang Tổng quan, sidebar/header, một trang bảng dữ liệu, một form cấu hình và modal. Sau đó lướt toàn bộ page để phát hiện tràn/cắt nội dung riêng từng trang:
 
+#### Logic sắp xếp bố cục theo thiết bị
+
+Giữ cùng một thứ tự nội dung và cùng một bộ component; thay đổi số cột, độ rộng và cách mở điều khiển theo không gian. Không chỉ scale nhỏ toàn bộ desktop UI xuống phone.
+
+- **Thứ tự chung trên mọi page:** tiêu đề + mô tả ngắn → trạng thái/phạm vi hiện tại → hành động chính → bộ lọc/điều khiển → vùng dữ liệu hoặc form → thông tin phụ. Đưa thao tác nguy hiểm ra khỏi nhóm hành động chính.
+- **PC 1920×1080:** sidebar đầy đủ; vùng nội dung căn giữa và có max-width để không kéo bảng/card quá xa. Dùng lưới 3–4 cột cho KPI khi có đủ dữ liệu; chia 2 cột cho các panel độc lập như trạng thái và lối tắt; form dài vẫn nhóm theo ngữ nghĩa.
+- **Laptop 1366×768:** giữ sidebar nếu đủ chỗ, giảm padding/gap hợp lý và ưu tiên nội dung chính. KPI thường 2–4 cột tùy độ rộng thực; panel phụ xuống dưới khi hai cột làm nội dung chật. Giữ các hành động đầu trang trong tầm nhìn, tránh header/toolbar chiếm quá nhiều chiều cao.
+- **Phone 390×844:** sidebar thành drawer; header gọn; nội dung xếp một cột theo thứ tự ưu tiên. KPI tối đa 2 cột nếu nhãn và số vẫn đọc rõ, nếu không thì một cột. Form xếp dọc, nút chính đủ rộng/dễ chạm; bộ lọc chuyển thành hàng cuộn hoặc vùng mở bộ lọc; bảng rộng cuộn ngang trong container riêng. Modal thành khung gần toàn màn hình/bottom sheet có vùng cuộn, không cắt nút xác nhận.
+- **Account, Server Log, API Reference:** ưu tiên giữ ngữ cảnh tên bản ghi/endpoint và thao tác liên quan khi cuộn; toolbar và filter không được đẩy vùng dữ liệu khỏi màn hình. Không bỏ cột/chức năng trên phone; chỉ được đổi cách trình bày nếu vẫn truy cập được đầy đủ.
+- **Mọi kích thước:** dùng CSS Grid/Flex với min-width/minmax hợp lý; nội dung dài wrap hoặc cuộn tại đúng container. Không tạo khoảng trắng lớn, cột quá hẹp, card lồng card, hoặc buộc người dùng cuộn ngang cả trang.
+
 - Không tràn ngang ngoài vùng bảng có chủ đích; không cắt nút, tiêu đề, badge, form hoặc menu.
 - Sidebar có cách mở/đóng rõ trên điện thoại; bảng rộng được cuộn trong vùng riêng.
 - Nút cảm ứng đủ lớn, form có label, icon-only button có accessible name, trạng thái focus nhìn thấy được.
