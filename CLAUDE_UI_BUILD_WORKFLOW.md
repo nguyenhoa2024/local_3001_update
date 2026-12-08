@@ -48,6 +48,18 @@ Logo hiện tại là một phần của sản phẩm, cần được rà soát 
 - Rà soát logo trên sidebar sáng/tối, nền sáng/tối, sidebar thu gọn, mobile và kích thước favicon; kiểm tra khoảng trống an toàn, tỷ lệ, độ tương phản và không méo/cắt.
 - Nếu đổi tên thương hiệu hoặc motif làm mất nhận diện, dừng ở phương án đề xuất và nêu rõ lựa chọn cần chủ sản phẩm chốt; có thể tiếp tục chuẩn hóa kỹ thuật và các page độc lập trong lúc chờ.
 
+## Quy chuẩn cỡ chữ và font
+
+Rà soát và sửa typography trên **tất cả page, modal, form, bảng và trạng thái**, không chỉ đặt lại font ở `body`.
+
+- Chuẩn hóa ba vai trò qua Design Tokens: font tiêu đề/display, font nội dung UI và font monospace cho IP, key, token, UID, endpoint, log và số kỹ thuật. Ưu tiên hệ đã có trong project (Plus Jakarta Sans cho tiêu đề, Inter cho nội dung, JetBrains Mono cho kỹ thuật) nếu hiển thị tiếng Việt tốt; không tự thêm font/dependency mới.
+- Có fallback rõ ràng về system font; không để layout phụ thuộc Google Fonts hoặc Internet. Không nhúng font không rõ giấy phép.
+- Chốt thang chữ dùng chung: page title 22–24px desktop / 20px phone; heading khu vực 16–18px; card/form title 14–16px; body 14–15px; label và table body 13–14px; metadata 12px; KPI 26–32px theo độ quan trọng. Dùng line-height đủ thoáng, tối thiểu 1.4 cho nội dung.
+- Không để chữ nội dung, tên điều khiển hoặc giá trị quan trọng dưới 13px. Chỉ metadata phụ, timestamp hoặc chuỗi kỹ thuật dày mới dùng 12px; không giảm cỡ chữ để ép vừa layout.
+- Thiết lập trọng lượng chữ nhất quán (400/500/600/700), tránh tiêu đề quá đậm hoặc dùng quá nhiều weight. Số liệu KPI có thể dùng display/monospace theo token; body không dùng monospace.
+- Rà toàn bộ inline `font-size`, CSS override và style cũ gây lệch cỡ chữ giữa page. Chuyển giá trị chung về token; giữ ngoại lệ chỉ khi có lý do UI cụ thể.
+- Kiểm tra tiếng Việt có đầy đủ dấu, dấu câu, ký tự số/kỹ thuật, dark/light mode, zoom trình duyệt và wrap trên laptop, PC, phone. Không cắt chữ, chồng dòng hoặc đổi chiều cao nút/bảng bất thường.
+
 ## Giới hạn bắt buộc
 
 Chỉ sửa presentation/UI và tài liệu Design System cần thiết. Giữ nguyên:
@@ -73,6 +85,7 @@ Có thể đổi bố cục DOM khi cần, nhưng phải giữ nguyên contract 
 
 - Dùng một bộ token cho màu, chữ, spacing, radius, border, kích thước điều khiển và focus.
 - Chốt một hệ nhận diện dùng chung: logo/wordmark, mark thu gọn, favicon, tên hiển thị, alt text và vị trí đặt; mọi page dùng chung asset/reference.
+- Chốt typography tokens trước khi chỉnh page; không đặt font/cỡ chữ rời rạc theo từng màn hình.
 - Chuẩn hóa sidebar, header, page heading, card, button, input, select, table, badge, modal, toast, empty/loading/error state.
 - Dùng icon cùng một hệ thống SVG hiện có; tránh emoji làm icon chính và tránh ký hiệu không nhất quán.
 - Bỏ gradient, glow, shadow, animation và card lồng nhau nếu không phục vụ trạng thái hoặc thao tác cụ thể.
